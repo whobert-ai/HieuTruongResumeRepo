@@ -1,0 +1,109 @@
+<template>
+    <div class="resume-container">
+
+        <!-- Header -->
+        <header class="resume-header">
+            <p class="eyebrow">SALESFORCE ENGINEERING PORTFOLIO</p>
+            <h1>Hieu Truong</h1>
+            <h2>Principal Software Engineer | Solutions Architect</h2>
+            <p>Dallas–Fort Worth Metroplex, TX</p>
+
+            <div class="stats">
+                <template for:each={stats} for:item="stat">
+                    <div key={stat.label} class="stat-card">
+                        <div class="stat-value">{stat.value}</div>
+                        <div>{stat.label}</div>
+                    </div>
+                </template>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="resume-section">
+            <h2>Professional Summary</h2>
+            <p>{professionalSummary}</p>
+        </section>
+
+        <!-- Technical Expertise -->
+        <section class="resume-section">
+            <h2>Technical Expertise</h2>
+
+            <div class="skills-container">
+                <template for:each={skills} for:item="skill">
+                    <span key={skill} class="skill">
+                        {skill}
+                    </span>
+                </template>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="resume-section">
+            <h2>Professional Experience</h2>
+
+            <lightning-accordion
+                allow-multiple-sections-open>
+
+                <template for:each={experience} for:item="job">
+                    <lightning-accordion-section
+                        key={job.id}
+                        name={job.id}
+                        label={job.label}>
+
+                        <p class="job-date">{job.dates}</p>
+                        <p>{job.description}</p>
+
+                    </lightning-accordion-section>
+                </template>
+
+            </lightning-accordion>
+        </section>
+
+        <!-- Technical Leadership -->
+        <section class="resume-section">
+            <h2>Technical Leadership</h2>
+
+            <ul class="resume-list">
+                <template for:each={leadership} for:item="item">
+                    <li key={item}>{item}</li>
+                </template>
+            </ul>
+        </section>
+
+        <!-- Certifications -->
+        <section class="resume-section">
+            <h2>Certifications</h2>
+
+            <template for:each={certifications} for:item="cert">
+                <div key={cert} class="certification">
+                    <lightning-icon
+                        icon-name="utility:success"
+                        size="small">
+                    </lightning-icon>
+
+                    <span>{cert}</span>
+                </div>
+            </template>
+        </section>
+
+        <!-- Education -->
+        <section class="resume-section">
+            <h2>Education</h2>
+            <h3>University of North Texas</h3>
+            <p>Denton, Texas</p>
+            <p>Post Graduate Studies, Theoretical &amp; Mathematical Physics</p>
+            <p>Bachelor of Arts in Film, Minor in Computer Science</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="resume-footer">
+            <a href={githubUrl}
+               target="_blank"
+               rel="noopener noreferrer">
+                View My GitHub Portfolio
+            </a>
+            <p>Built with Salesforce Lightning Web Components</p>
+        </footer>
+
+    </div>
+</template>

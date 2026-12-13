@@ -1,0 +1,30 @@
+name: Salesforce - Apex unit tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: salesforce-ci
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+      - name: Authenticate to dedicated validation org
+        env:
+          SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
+        run: |
+          test -n "$SF_AUTH_URL" || { echo 'Missing SF_AUTH_URL secret'; exit 1; }
+          umask 077
+          printf '%s' "$SF_AUTH_URL" > "$RUNNER_TEMP/sf-auth.txt"
+          trap 'rm -f "$RUNNER_TEMP/sf-auth.txt"' EXIT
+          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/sf-auth.txt" --alias ci
+      - name: Run tests already deployed in validation org
+        run: sf apex run test --target-org ci --test-level RunLocalTests --code-coverage --result-format human --wait 25

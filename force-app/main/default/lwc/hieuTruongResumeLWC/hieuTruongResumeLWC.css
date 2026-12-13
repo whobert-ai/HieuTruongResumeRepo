@@ -1,0 +1,204 @@
+:host {
+    display: block;
+    font-family: Arial, sans-serif;
+    color: #243447;
+}
+
+.resume-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #f1f5f9;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Header */
+
+.resume-header {
+    background: linear-gradient(
+        135deg,
+        #102c46,
+        #245780
+    );
+    color: white;
+    padding: 40px;
+}
+
+.eyebrow {
+    color: #8ecbff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.resume-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.resume-header h2 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Resume Sections */
+
+.resume-section {
+    background: white;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.resume-section h2 {
+    color: #102c46;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.resume-section h3 {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.resume-section p {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* Technical Skills */
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background: #e3eef9;
+    color: #173f65;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.skill:hover {
+    background: #c9dff5;
+}
+
+/* Experience */
+
+.job-date {
+    color: #64748b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Leadership */
+
+.resume-list {
+    list-style: disc;
+    padding-left: 22px;
+}
+
+.resume-list li {
+    padding: 6px 0;
+    line-height: 1.6;
+}
+
+/* Certifications */
+
+.certification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+/* Footer */
+
+.resume-footer {
+    background: #102c46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.resume-footer a {
+    color: #8ecbff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resume-footer a:hover {
+    text-decoration: underline;
+}
+
+.resume-footer p {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 600px) {
+
+    .resume-header {
+        padding: 25px;
+    }
+
+    .resume-header h1 {
+        font-size: 30px;
+    }
+
+    .resume-header h2 {
+        font-size: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-section {
+        margin: 10px;
+        padding: 18px;
+    }
+
+    .resume-section h2 {
+        font-size: 18px;
+    }
+}

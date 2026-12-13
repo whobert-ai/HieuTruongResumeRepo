@@ -1,0 +1,28 @@
+{
+  "name": "hieutruongresumerepo",
+  "version": "1.0.0",
+  "description": "Principal Salesforce Engineer | Solution Architect | Technical Leader",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:unit": "sfdx-lwc-jest --"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whobert-ai/HieuTruongResumeRepo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/whobert-ai/HieuTruongResumeRepo/issues"
+  },
+  "homepage": "https://github.com/whobert-ai/HieuTruongResumeRepo#readme",
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^8.0.2"
+  }
+}
